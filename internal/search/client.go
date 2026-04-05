@@ -23,8 +23,26 @@ type SearchQuery struct {
 }
 
 type SearchResult struct {
-	Total int           `json:"total"`
-	Hits  []interface{} `json:"hits"`
+	Total int               `json:"total"`
+	Hits  []GistSearchHit   `json:"hits"`
+}
+
+type GistSearchHit struct {
+	ID          string            `json:"id"`
+	ShortCode   string            `json:"short_code"`
+	Title       string            `json:"title"`
+	Description string            `json:"description"`
+	IsPublic    bool              `json:"is_public"`
+	ViewCount   int64             `json:"view_count"`
+	ForkCount   int               `json:"fork_count"`
+	CreatedAt   string            `json:"created_at"`
+	UpdatedAt   string            `json:"updated_at"`
+	Author      *SearchHitAuthor  `json:"author"`
+	Files       []GistFileDoc     `json:"files,omitempty"`
+}
+
+type SearchHitAuthor struct {
+	Username string `json:"username"`
 }
 
 func NewClient(cfg config.ElasticConfig) (*Client, error) {
@@ -88,6 +106,21 @@ func (c *Client) DeleteDocument(ctx context.Context, indexName, docID string) er
 	return nil
 }
 
+func strVal(m map[string]interface{}, key string) string {
+	v, _ := m[key].(string)
+	return v
+}
+
+func boolVal(m map[string]interface{}, key string) bool {
+	v, _ := m[key].(bool)
+	return v
+}
+
+func int64Val(m map[string]interface{}, key string) int64 {
+	v, _ := m[key].(float64)
+	return int64(v)
+}
+
 func (c *Client) Search(ctx context.Context, indexName string, query SearchQuery) (*SearchResult, error) {
 	data, err := json.Marshal(query)
 	if err != nil {
@@ -120,7 +153,31 @@ func (c *Client) Search(ctx context.Context, indexName string, query SearchQuery
 			}
 		}
 		if hitsArr, ok := hits["hits"].([]interface{}); ok {
-			result.Hits = hitsArr
+			for _, h := range hitsArr {
+				hit, ok := h.(map[string]interface{})
+				if !ok {
+					continue
+				}
+				src, ok := hit["_source"].(map[string]interface{})
+				if !ok {
+					continue
+				}
+				id, _ := hit["_id"].(string)
+				g := GistSearchHit{
+					ID:        id,
+					ShortCode: strVal(src, "short_code"),
+					Title:     strVal(src, "title"),
+					Description: strVal(src, "description"),
+					IsPublic:  boolVal(src, "is_public"),
+					ViewCount: int64Val(src, "view_count"),
+					CreatedAt: strVal(src, "created_at"),
+					UpdatedAt: strVal(src, "updated_at"),
+				}
+				if u := strVal(src, "username"); u != "" {
+					g.Author = &SearchHitAuthor{Username: u}
+				}
+				result.Hits = append(result.Hits, g)
+			}
 		}
 	}
 	return result, nil

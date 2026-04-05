@@ -229,6 +229,7 @@ func indexGist(
 
 	doc := search.GistDocument{
 		GistID:      gist.ID.String(),
+		ShortCode:   gist.ShortCode,
 		Title:       gist.Title,
 		Description: desc,
 		Username:    username,

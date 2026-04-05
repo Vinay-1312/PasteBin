@@ -9,7 +9,9 @@ import type {
   User,
 } from './types';
 
-const API_BASE = '/api/v1';
+const API_BASE = typeof window === 'undefined'
+  ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}/api/v1`
+  : '/api/v1';
 
 async function fetchWithAuth(url: string, options: RequestInit = {}): Promise<Response> {
   const token = getAccessToken();

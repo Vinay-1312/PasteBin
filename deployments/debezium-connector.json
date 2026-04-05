@@ -2,11 +2,11 @@
   "name": "gist-postgres-connector",
   "config": {
     "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
-    "database.hostname": "postgres",
+    "database.hostname": "host.docker.internal",
     "database.port": "5432",
     "database.user": "snipshare",
     "database.password": "snipshare",
-    "database.dbname": "snipshare",
+    "database.dbname": "postgres",
     "topic.prefix": "dbserver",
     "table.include.list": "public.gists,public.gist_files,public.users",
     "plugin.name": "pgoutput",

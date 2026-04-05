@@ -54,6 +54,7 @@ export default function GistCard({ gist }: Props) {
                     <span className="text-slate-300 dark:text-slate-600">/</span>
                   </>
                 )}
+              {console.log(gist)}
                 <Link
                   href={`/gist/${gist.short_code}`}
                   className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline font-mono truncate"

@@ -44,17 +44,18 @@ var GistIndexMapping = map[string]interface{}{
 }
 
 type GistDocument struct {
-	GistID      string         `json:"gist_id"`
-	Title       string         `json:"title"`
-	Description string         `json:"description"`
-	Username    string         `json:"username"`
-	Files       []GistFileDoc  `json:"files"`
-	IsPublic    bool           `json:"is_public"`
-	Tags        []string       `json:"tags"`
-	StarsCount  int            `json:"stars_count"`
-	ViewCount   int64          `json:"view_count"`
-	CreatedAt   string         `json:"created_at"`
-	UpdatedAt   string         `json:"updated_at"`
+	GistID      string        `json:"gist_id"`
+	ShortCode   string        `json:"short_code"`
+	Title       string        `json:"title"`
+	Description string        `json:"description"`
+	Username    string        `json:"username"`
+	Files       []GistFileDoc `json:"files"`
+	IsPublic    bool          `json:"is_public"`
+	Tags        []string      `json:"tags"`
+	StarsCount  int           `json:"stars_count"`
+	ViewCount   int64         `json:"view_count"`
+	CreatedAt   string        `json:"created_at"`
+	UpdatedAt   string        `json:"updated_at"`
 }
 
 type GistFileDoc struct {
