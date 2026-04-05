@@ -1,0 +1,39 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go build artifacts
+*.test
+*.out
+dist/
+bin/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Editor
+.vscode/
+.idea/
+
+# Claude Code
+.claude/
+
+# Scratch / notes
+gist-platform-claude-code-prompts (1).md
+
+# OS
+.DS_Store
+Thumbs.db

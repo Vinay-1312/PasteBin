@@ -1,0 +1,20 @@
+{
+  "name": "gist-postgres-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "snipshare",
+    "database.password": "snipshare",
+    "database.dbname": "snipshare",
+    "topic.prefix": "dbserver",
+    "table.include.list": "public.gists,public.gist_files,public.users",
+    "plugin.name": "pgoutput",
+    "slot.name": "debezium_slot",
+    "publication.name": "debezium_pub",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false"
+  }
+}
